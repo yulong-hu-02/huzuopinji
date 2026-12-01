@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#f1f0ec" />
     <meta
       name="description"
-      content="用于展示图片与视频作品的个人作品集网站框架。"
+      content="����������Ƶ��Ʒ�����������������Ʒ���࣬����������š�"
     />
-    <title>胡作品集</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <title>����Ʒ��</title>
+    <link rel="stylesheet" href="./styles.css?v=20261201-carousel" />
   </head>
   <body>
     <canvas class="particle-field" data-particle-field aria-hidden="true"></canvas>
@@ -18,7 +18,7 @@
       data-lanyard-canvas
       tabindex="0"
       role="button"
-      aria-label="可拖动的白色挂绳作品卡，点击切换作品图片"
+      aria-label="���϶��İ�ɫ������Ʒ��������л���ƵƬ��"
     ></canvas>
     <main class="portfolio-shell">
       <header class="site-header">
@@ -29,46 +29,57 @@
           aria-haspopup="dialog"
           aria-controls="profile-dialog"
           aria-expanded="false"
-          aria-label="打开个人资料卡"
+          aria-label="�򿪸������Ͽ�"
         >
           <span class="avatar-placeholder" aria-hidden="true">HYL</span>
           <span class="identity-copy">
             <strong>HU YU LONG</strong>
-            <small>IMAGE / MOTION</small>
+            <small>VIDEO / MOTION</small>
           </span>
         </button>
 
         <button class="about-button" type="button" data-about-button>
-          关于我
+          ������
         </button>
       </header>
 
       <section class="gallery" id="gallery" aria-labelledby="gallery-title">
-        <h1 class="sr-only" id="gallery-title">个人作品集媒体画廊</h1>
+        <h1 class="sr-only" id="gallery-title">��Ƶ��Ʒ��������</h1>
 
         <div class="stage-column">
           <div class="media-stage" data-media-stage tabindex="0">
             <div class="stage-status" aria-live="polite">
-              <span data-project-name>项目 01</span>
-              <span data-slide-count>5 / 5</span>
+              <span data-project-name>��Ƶ��Ʒ</span>
+              <span data-slide-count hidden></span>
             </div>
 
             <div class="media-viewport" data-media-viewport>
               <div class="media-track" data-media-track></div>
             </div>
-
+            <div class="clip-controls" role="group" aria-label="�л���ƵƬ��">
+              <button type="button" data-previous-clip>��һ��</button>
+              <button type="button" data-next-clip>��һ��</button>
+            </div>
+            <p class="player-status" data-player-status role="status" aria-live="polite"></p>
           </div>
         </div>
 
-        <section class="project-rail" aria-label="项目画廊">
+        <section class="project-rail" aria-label="��Ƶ��Ʒ�����ֻ�">
+          <div class="region-menu">
+            <label for="region-select">��Ʒ����</label>
+            <select id="region-select" data-region-menu aria-controls="poster-track">
+              <option value="domestic">������Ʒ</option>
+              <option value="overseas">������Ʒ</option>
+            </select>
+          </div>
           <div
             class="project-scroller"
             data-project-scroller
             tabindex="0"
             role="region"
-            aria-label="项目循环画廊，按住拖动浏览"
+            aria-label="��Ƶ�����ֻ������϶���������ʹ�÷�������"
           >
-            <div class="project-track" data-project-track></div>
+            <div class="project-track" id="poster-track" data-project-track></div>
           </div>
         </section>
       </section>
@@ -85,9 +96,9 @@
           class="profile-close"
           type="button"
           data-profile-close
-          aria-label="关闭个人资料卡"
+          aria-label="�رո������Ͽ�"
         >
-          <span aria-hidden="true">×</span>
+          <span aria-hidden="true">��</span>
         </button>
 
         <div class="profile-card-wrap">
@@ -95,13 +106,13 @@
             <div class="profile-glow" aria-hidden="true"></div>
             <div class="profile-surface">
               <div class="profile-shine" aria-hidden="true"></div>
-              <div class="profile-portrait" aria-label="头像区域">
-                <img src="https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/hyl.png" alt="胡玉龙" />
+              <div class="profile-portrait" aria-label="ͷ������">
+                <img src="https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/hyl.png" alt="������" />
               </div>
               <div class="profile-content">
                 <div>
-                  <h2 id="profile-name">胡玉龙</h2>
-                  <p>IMAGE / MOTION</p>
+                  <h2 id="profile-name">������</h2>
+                  <p>VIDEO / MOTION</p>
                 </div>
                 <div class="profile-meta">
                   <span>email:yulong_h@163.com</span>
@@ -109,21 +120,22 @@
               </div>
             </div>
           </article>
-          <p class="profile-hint">移动鼠标查看卡片细节</p>
+          <p class="profile-hint">�ƶ����鿴��Ƭϸ��</p>
         </div>
       </section>
     </dialog>
 
     <dialog class="about-dialog" data-about-dialog>
-      <button class="dialog-close" type="button" data-dialog-close>关闭</button>
+      <button class="dialog-close" type="button" data-dialog-close>�ر�</button>
       <div>
-        <p class="dialog-label">个人资料</p>
-        <h2>在这里补充你的介绍</h2>
-        <p>头像、简介与联系方式均已预留，可以在填充正式内容时替换。</p>
+        <p class="dialog-label">��������</p>
+        <h2>�����ﲹ����Ľ���</h2>
+        <p>ͷ�񡢼������ϵ��ʽ����Ԥ���������������ʽ����ʱ�滻��</p>
       </div>
     </dialog>
 
-    <script src="./app.js"></script>
+    <script src="./app.js?v=20261201-carousel"></script>
     <script src="./lanyard.js"></script>
   </body>
 </html>
+

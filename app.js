@@ -1,47 +1,131 @@
-const OSS_BASE = "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site";
-
-const ossAsset = (path) =>
-  `${OSS_BASE}/${path.split("/").map(encodeURIComponent).join("/")}`;
-
-const makeMedia = (folder, prefix, count) =>
-  Array.from({ length: count }, (_, i) => ({
-    type: "image",
-    src: ossAsset(`图片/${folder}/${prefix}${i + 1}.png`),
-    poster: "",
-    alt: `${folder} ${i + 1}`,
-  }));
-
-const puzzleMedia    = makeMedia("拼图", "p_", 10);
-const photoMedia     = makeMedia("摄影", "r", 10);
-const sketchMedia    = makeMedia("素描", "s_", 10);
-const oilMedia       = makeMedia("油画", "y_", 10);
-const cyberMedia     = makeMedia("赛博朋克", "s", 5);
-const render3DMedia  = makeMedia("3D动画渲染", "d", 9);
-const voxMedia       = makeMedia("Vox", "v", 4);
-
-const videoMedia = [
-  { type: "video", src: ossAsset("图片/Agent.mp4"),    poster: "", alt: "Agent" },
-  { type: "video", src: ossAsset("图片/xihu.mp4"),     poster: "", alt: "西湖" },
-  { type: "video", src: ossAsset("图片/hongshui.mp4"), poster: "", alt: "洪水" },
-  { type: "video", src: ossAsset("图片/huojian.mp4"),  poster: "", alt: "火箭" },
+const allProjects = [
+  {
+    "id": "d1",
+    "title": "Ů���ڻ�",
+    "region": "domestic",
+    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-poster.webp",
+    "media": [
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-ep-020.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-poster.webp",
+        "alt": "Ů���ڻ�"
+      },
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-ep-021.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-poster.webp",
+        "alt": "Ů���ڻ�"
+      }
+    ]
+  },
+  {
+    "id": "d2",
+    "title": "����",
+    "region": "domestic",
+    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-poster.webp",
+    "media": [
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-ep-096.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-poster.webp",
+        "alt": "����"
+      },
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-ep-097.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-poster.webp",
+        "alt": "����"
+      }
+    ]
+  },
+  {
+    "id": "o1",
+    "title": "Ů������������������Ů������",
+    "region": "overseas",
+    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
+    "media": [
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-ep-014.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
+        "alt": "Ů������������������Ů������"
+      },
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-ep-015.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
+        "alt": "Ů������������������Ů������"
+      }
+    ]
+  },
+  {
+    "id": "o2",
+    "title": "�����������ҵ������˾",
+    "region": "overseas",
+    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
+    "media": [
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-ep-006.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
+        "alt": "�����������ҵ������˾"
+      },
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-ep-007.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
+        "alt": "�����������ҵ������˾"
+      }
+    ]
+  },
+  {
+    "id": "o3",
+    "title": "�����ǧ��",
+    "region": "overseas",
+    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
+    "media": [
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-ep-010.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
+        "alt": "�����ǧ��"
+      },
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-ep-011.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
+        "alt": "�����ǧ��"
+      }
+    ]
+  },
+  {
+    "id": "o4",
+    "title": "��ȫ�����к������˶�����",
+    "region": "overseas",
+    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
+    "media": [
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-ep-014.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
+        "alt": "��ȫ�����к������˶�����"
+      },
+      {
+        "type": "video",
+        "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-ep-015.mp4",
+        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
+        "alt": "��ȫ�����к������˶�����"
+      }
+    ]
+  }
 ];
-
-const projects = [
-  { id: "project-1", title: "拼图作品",   cover: ossAsset("图片/拼图/p_1.png"),      media: puzzleMedia },
-  { id: "project-2", title: "摄影作品",   cover: ossAsset("图片/摄影/r1.png"),       media: photoMedia },
-  { id: "project-3", title: "素描作品",   cover: ossAsset("图片/素描/s_1.png"),      media: sketchMedia },
-  { id: "project-4", title: "油画作品",   cover: ossAsset("图片/油画/y_1.png"),      media: oilMedia },
-  { id: "project-5", title: "赛博朋克",   cover: ossAsset("图片/赛博朋克/s1.png"),    media: cyberMedia },
-  { id: "project-6", title: "3D动画渲染", cover: ossAsset("图片/3D动画渲染/d1.png"),  media: render3DMedia },
-  { id: "project-7", title: "插画流程图", cover: ossAsset("图片/Vox/v1.png"),         media: voxMedia },
-  { id: "project-8", title: "视频作品",   cover: ossAsset("图片/Agent.mp4"),          media: videoMedia },
-];
-
+let projects = allProjects.filter(project => project.region === "domestic");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const state = {
   projectIndex: 0,
-  slideIndex: 4,
+  slideIndex: 0,
   cardOrder: [],
   drag: null,
   dragFrame: null,
@@ -85,219 +169,73 @@ const profileTilt = {
   pointerY: 50,
 };
 
-function createPlaceholder(label, detail, isError = false) {
-  const placeholder = document.createElement("div");
-  const title = document.createElement("strong");
-  const description = document.createElement("span");
 
-  placeholder.className = `media-placeholder${isError ? " media-error" : ""}`;
-  title.textContent = label;
-  description.textContent = detail;
-  placeholder.append(title, description);
-  return placeholder;
+const playerStatus = document.querySelector('[data-player-status]');
+const previousClip = document.querySelector('[data-previous-clip]');
+const nextClip = document.querySelector('[data-next-clip]');
+const regionMenu = document.querySelector('[data-region-menu]');
+
+function releaseVideo() {
+  const video = elements.track.querySelector('video');
+  if (!video) return;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
 }
 
-function createMediaCard(media, mediaIndex) {
-  const card = document.createElement("article");
-  card.className = "media-slide";
-  card.dataset.mediaIndex = String(mediaIndex);
-  card.setAttribute("aria-label", `${mediaIndex + 1} / ${projects[state.projectIndex].media.length}`);
-
-  if (!media.src) {
-    const label = media.type === "video" ? "VIDEO" : "IMAGE";
-    card.append(createPlaceholder(label, "在 app.js 中替换媒体地址"));
-    return card;
-  }
-
-  if (media.type === "video") {
-    const video = document.createElement("video");
-    video.src = media.src;
-    video.poster = media.poster || "";
-    video.controls = true;
-    video.preload = "metadata";
-    video.playsInline = true;
-    video.setAttribute("aria-label", media.alt);
-    video.addEventListener("error", () => {
-      card.replaceChildren(createPlaceholder("无法载入视频", "请检查文件地址", true));
-    });
-    card.append(video);
-    return card;
-  }
-
-  const image = document.createElement("img");
-  const loading = createPlaceholder("正在载入", "图片准备中");
-  image.alt = media.alt;
-  image.decoding = "async";
-  image.fetchPriority = mediaIndex === projects[state.projectIndex].media.length - 1 ? "high" : "auto";
-  const revealImage = () => {
-    image.classList.add("is-loaded");
-    loading.remove();
-  };
-  const finishImageLoad = async () => {
-    try {
-      await image.decode();
-    } catch {
-      // The load event already confirmed the file; reveal even if decode() is unavailable.
-    }
-    revealImage();
-  };
-  image.addEventListener("load", finishImageLoad, { once: true });
-  image.addEventListener("error", () => {
-    card.replaceChildren(createPlaceholder("无法载入图片", "请检查文件地址", true));
-  }, { once: true });
-  card.append(loading, image);
-  image.src = media.src;
-  if (image.complete && image.naturalWidth > 0) finishImageLoad();
-  return card;
-}
-
-function getTopCard() {
-  const topMediaIndex = state.cardOrder.at(-1);
-  return elements.track.querySelector(`[data-media-index="${topMediaIndex}"]`);
-}
-
-function updateIndicators() {
+function renderMedia(autoplay = false) {
+  releaseVideo();
   const project = projects[state.projectIndex];
-  elements.projectName.textContent = project.title;
-  elements.slideCount.textContent = `${state.slideIndex + 1} / ${project.media.length}`;
-}
-
-function updateStack({ instant = false } = {}) {
-  const cards = Array.from(elements.track.children);
-  const topIndex = state.cardOrder.at(-1);
-  const total = state.cardOrder.length;
-
-  cards.forEach((card) => {
-    const mediaIndex = Number(card.dataset.mediaIndex);
-    const orderIndex = state.cardOrder.indexOf(mediaIndex);
-    const depth = total - orderIndex - 1;
-
-    card.classList.toggle("is-top", depth === 0);
-    card.tabIndex = depth === 0 ? 0 : -1;
-    card.setAttribute("aria-hidden", String(depth !== 0));
-    card.style.zIndex = String(orderIndex + 1);
-    card.style.setProperty("--stack-rotate", `${depth * 4}deg`);
-    card.style.setProperty("--stack-scale", String(1 - depth * 0.055));
-    card.style.setProperty("--stack-opacity", String(Math.max(0.5, 1 - depth * 0.11)));
-
-    if (instant) card.classList.add("is-instant");
+  const media = project.media[state.slideIndex];
+  const card = document.createElement('article');
+  card.className = 'video-card';
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.poster = project.cover;
+  video.setAttribute('aria-label', project.title + ' ��Ƶ');
+  video.addEventListener('error', () => {
+    if (video.isConnected && video.getAttribute('src')) playerStatus.textContent = '��Ƶ��ʱ�޷����أ������µ��������';
   });
-
-  if (instant) {
-    requestAnimationFrame(() => {
-      cards.forEach((card) => card.classList.remove("is-instant"));
-    });
-  }
-
-  state.slideIndex = topIndex;
-  updateIndicators();
+  video.addEventListener('ended', () => {
+    if (state.slideIndex < project.media.length - 1) changeClip(state.slideIndex + 1);
+  });
+  video.src = media.src;
+  card.append(video);
+  elements.track.replaceChildren(card);
+  elements.projectName.textContent = project.title;
+  elements.slideCount.textContent = '';
+  previousClip.disabled = state.slideIndex === 0;
+  nextClip.disabled = state.slideIndex === project.media.length - 1;
+  playerStatus.textContent = '';
+  if (autoplay) video.play().catch(() => {});
 }
 
-function renderMedia() {
-  const project = projects[state.projectIndex];
-  state.cardOrder = project.media.map((_, index) => index);
-  state.slideIndex = state.cardOrder.at(-1);
-  state.dismissing = false;
-
-  elements.track.replaceChildren(
-    ...project.media.map((media, index) => createMediaCard(media, index)),
-  );
-
-  updateStack({ instant: true });
-}
-
-function resetCardTransform(card) {
-  card.style.setProperty("--drag-x", "0px");
-  card.style.setProperty("--drag-y", "0px");
-  card.style.setProperty("--tilt-x", "0deg");
-  card.style.setProperty("--tilt-y", "0deg");
-  card.classList.remove("is-dragging", "is-dismissing");
-}
-
-function pauseCardVideos(card) {
-  card.querySelectorAll("video").forEach(v => { v.pause(); v.currentTime = 0; });
+function changeClip(index) {
+  if (index < 0 || index >= projects[state.projectIndex].media.length) return;
+  state.slideIndex = index;
+  renderMedia(true);
 }
 
 function sendTopToBack() {
-  if (state.dismissing || state.cardOrder.length < 2) return;
-  state.dismissing = true;
-
-  const topCard = getTopCard();
-  if (topCard) pauseCardVideos(topCard);
-
-  const movedIndex = state.cardOrder.pop();
-  state.cardOrder.unshift(movedIndex);
-
-  updateStack({ instant: reducedMotion.matches });
-  state.dismissing = false;
+  changeClip((state.slideIndex + 1) % projects[state.projectIndex].media.length);
 }
 
-function queueDragPaint() {
-  if (state.dragFrame !== null) return;
-  state.dragFrame = requestAnimationFrame(() => {
-    state.dragFrame = null;
-    if (!state.drag) return;
-
-    const { card, dx, dy } = state.drag;
-    const tiltX = Math.max(-60, Math.min(60, -dy * 0.6));
-    const tiltY = Math.max(-60, Math.min(60, dx * 0.6));
-    card.style.setProperty("--drag-x", `${dx}px`);
-    card.style.setProperty("--drag-y", `${dy}px`);
-    card.style.setProperty("--tilt-x", `${tiltX}deg`);
-    card.style.setProperty("--tilt-y", `${tiltY}deg`);
-  });
-}
-
-elements.viewport.addEventListener("pointerdown", (event) => {
-  if (reducedMotion.matches || state.dismissing) return;
-  const card = event.target.closest(".media-slide.is-top");
-  if (!card || event.target.closest("video")) return;
-
-  state.drag = {
-    card,
-    pointerId: event.pointerId,
-    startX: event.clientX,
-    startY: event.clientY,
-    dx: 0,
-    dy: 0,
-  };
-  card.classList.add("is-dragging");
-  card.setPointerCapture?.(event.pointerId);
+previousClip.addEventListener('click', () => changeClip(state.slideIndex - 1));
+nextClip.addEventListener('click', () => changeClip(state.slideIndex + 1));
+regionMenu.addEventListener('change', () => {
+  releaseVideo();
+  projects = allProjects.filter(project => project.region === regionMenu.value);
+  state.projectIndex = 0;
+  state.slideIndex = 0;
+  state.rail.current = 0;
+  state.rail.target = 0;
+  state.rail.drag = null;
+  renderProjects();
+  renderMedia();
 });
-
-elements.viewport.addEventListener("pointermove", (event) => {
-  if (!state.drag || event.pointerId !== state.drag.pointerId) return;
-  state.drag.dx = event.clientX - state.drag.startX;
-  state.drag.dy = event.clientY - state.drag.startY;
-  queueDragPaint();
-});
-
-function finishDrag(event) {
-  if (!state.drag || event.pointerId !== state.drag.pointerId) return;
-  const { card, dx, dy } = state.drag;
-  const distance = Math.hypot(dx, dy);
-  state.drag = null;
-
-  if (distance >= 200) {
-    resetCardTransform(card);
-    sendTopToBack();
-    return;
-  }
-
-  resetCardTransform(card);
-}
-
-elements.viewport.addEventListener("pointerup", finishDrag);
-elements.viewport.addEventListener("pointercancel", finishDrag);
-
-elements.viewport.addEventListener("click", (event) => {
-  if (reducedMotion.matches || state.dismissing) return;
-  const card = event.target.closest(".media-slide.is-top");
-  if (!card || event.target.closest("video")) return;
-  // ignore if it was a drag (pointer moved significantly)
-  if (state.drag) return;
-  sendTopToBack();
-});
+window.addEventListener('pagehide', releaseVideo);
 
 function createProjectCard(project, index) {
   const card = document.createElement("button");
@@ -307,7 +245,7 @@ function createProjectCard(project, index) {
   card.type = "button";
   card.className = "project-card";
   card.dataset.projectIndex = String(index);
-  card.setAttribute("aria-label", `显示${project.title}`);
+  card.setAttribute("aria-label", `��ʾ${project.title}`);
   preview.className = "card-preview";
 
   if (project.cover) {
@@ -452,22 +390,19 @@ function updateProjectSelection() {
   });
 }
 
-function selectProject(index) {
-  const total = projects.length;
-  state.projectIndex = (index + total) % total;
-  renderMedia();
+function selectProject(index, autoplay = true) {
+  state.projectIndex = (index + projects.length) % projects.length;
+  state.slideIndex = 0;
+  renderMedia(autoplay);
   updateProjectSelection();
   centerRailOnProject(state.projectIndex);
-
-  const isWide = projects[state.projectIndex].id === "project-7";
-  elements.viewport.classList.toggle("is-wide", isWide);
-  elements.stage.classList.toggle("is-wide", isWide);
 }
 
-elements.stage.addEventListener("keydown", (event) => {
+elements.stage.addEventListener("keydown", event => {
+  if (event.target.closest("video,button")) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
-    sendTopToBack();
+    changeClip(state.slideIndex + (event.key === "ArrowLeft" ? -1 : 1));
   }
 });
 
@@ -624,19 +559,13 @@ elements.profileCard.addEventListener("pointermove", (event) => {
 });
 elements.profileCard.addEventListener("pointerleave", resetProfileTilt);
 
-reducedMotion.addEventListener("change", () => {
-  if (state.drag) {
-    resetCardTransform(state.drag.card);
-    state.drag = null;
-  }
-  updateStack({ instant: true });
+
+reducedMotion.addEventListener('change', () => {
   requestRailFrame();
   resetProfileTilt();
 });
-
 renderProjects();
 renderMedia();
-
 function initParticleField() {
   const canvas = document.querySelector("[data-particle-field]");
   const context = canvas?.getContext("2d");
@@ -758,3 +687,4 @@ const railResizeObserver = new ResizeObserver(() => {
   renderRail();
 });
 railResizeObserver.observe(elements.projectScroller);
+
