@@ -1,7 +1,7 @@
 const allProjects = [
   {
     "id": "d1",
-    "title": "Ů���ڻ�",
+    "title": "女配炮灰",
     "region": "domestic",
     "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-poster.webp",
     "media": [
@@ -9,19 +9,19 @@ const allProjects = [
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-ep-020.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-poster.webp",
-        "alt": "Ů���ڻ�"
+        "alt": "女配炮灰"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-ep-021.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d1-poster.webp",
-        "alt": "Ů���ڻ�"
+        "alt": "女配炮灰"
       }
     ]
   },
   {
     "id": "d2",
-    "title": "����",
+    "title": "荒年",
     "region": "domestic",
     "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-poster.webp",
     "media": [
@@ -29,19 +29,19 @@ const allProjects = [
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-ep-096.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-poster.webp",
-        "alt": "����"
+        "alt": "荒年"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-ep-097.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/d2-poster.webp",
-        "alt": "����"
+        "alt": "荒年"
       }
     ]
   },
   {
     "id": "o1",
-    "title": "Ů������������������Ů������",
+    "title": "女儿灵堂上听见真外孙女心声后",
     "region": "overseas",
     "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
     "media": [
@@ -49,19 +49,19 @@ const allProjects = [
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-ep-014.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
-        "alt": "Ů������������������Ů������"
+        "alt": "女儿灵堂上听见真外孙女心声后"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-ep-015.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
-        "alt": "Ů������������������Ů������"
+        "alt": "女儿灵堂上听见真外孙女心声后"
       }
     ]
   },
   {
     "id": "o2",
-    "title": "�����������ҵ������˾",
+    "title": "网恋对象竟是我的天敌上司",
     "region": "overseas",
     "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
     "media": [
@@ -69,19 +69,19 @@ const allProjects = [
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-ep-006.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
-        "alt": "�����������ҵ������˾"
+        "alt": "网恋对象竟是我的天敌上司"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-ep-007.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
-        "alt": "�����������ҵ������˾"
+        "alt": "网恋对象竟是我的天敌上司"
       }
     ]
   },
   {
     "id": "o3",
-    "title": "�����ǧ��",
+    "title": "舞馆真千金",
     "region": "overseas",
     "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
     "media": [
@@ -89,19 +89,19 @@ const allProjects = [
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-ep-010.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
-        "alt": "�����ǧ��"
+        "alt": "舞馆真千金"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-ep-011.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
-        "alt": "�����ǧ��"
+        "alt": "舞馆真千金"
       }
     ]
   },
   {
     "id": "o4",
-    "title": "��ȫ�����к������˶�����",
+    "title": "被全民审判后，所有人都哭了",
     "region": "overseas",
     "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
     "media": [
@@ -109,13 +109,13 @@ const allProjects = [
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-ep-014.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
-        "alt": "��ȫ�����к������˶�����"
+        "alt": "被全民审判后，所有人都哭了"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-ep-015.mp4",
         "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
-        "alt": "��ȫ�����к������˶�����"
+        "alt": "被全民审判后，所有人都哭了"
       }
     ]
   }
@@ -194,9 +194,9 @@ function renderMedia(autoplay = false) {
   video.playsInline = true;
   video.preload = 'metadata';
   video.poster = project.cover;
-  video.setAttribute('aria-label', project.title + ' ��Ƶ');
+  video.setAttribute('aria-label', project.title + ' 视频');
   video.addEventListener('error', () => {
-    if (video.isConnected && video.getAttribute('src')) playerStatus.textContent = '��Ƶ��ʱ�޷����أ������µ��������';
+    if (video.isConnected && video.getAttribute('src')) playerStatus.textContent = '视频暂时无法加载，请重新点击海报。';
   });
   video.addEventListener('ended', () => {
     if (state.slideIndex < project.media.length - 1) changeClip(state.slideIndex + 1);
@@ -245,7 +245,7 @@ function createProjectCard(project, index) {
   card.type = "button";
   card.className = "project-card";
   card.dataset.projectIndex = String(index);
-  card.setAttribute("aria-label", `��ʾ${project.title}`);
+  card.setAttribute("aria-label", `显示${project.title}`);
   preview.className = "card-preview";
 
   if (project.cover) {
