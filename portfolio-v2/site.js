@@ -110,9 +110,12 @@
       video.src = episode.src;
     } else updateStatus();
     if (updateUrl) history.replaceState(null, '', selectedUrl());
-    if (play) video.play().catch(() => {
-      if (video && !video.error) status.textContent = '点击视频播放按钮开始观看。';
-    });
+    if (play) {
+      const playingVideo = video;
+      playingVideo.play().catch(() => {
+        if (video === playingVideo && !playingVideo.error) status.textContent = '点击视频播放按钮开始观看。';
+      });
+    }
     document.querySelector('#share-status').textContent = '';
     document.querySelector('#share-fallback').hidden = true;
   }
