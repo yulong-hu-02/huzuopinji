@@ -829,10 +829,11 @@ a:focus-visible,
 }
 
 /* Extend the existing collection layout; keep its palette, lanyard and rail motion. */
-.region-menu { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 12px 15px 0 0; }
-.region-menu label { color: var(--muted); font-size: .76rem; }
-.region-menu select { min-height: 42px; max-width: 170px; padding: 8px 32px 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-raised); color: var(--ink); font: inherit; font-size: .85rem; cursor: pointer; }
-.region-menu select:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.region-menu { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 15px 0 0; }
+.region-menu button { min-height: 42px; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .85rem; white-space: nowrap; cursor: pointer; }
+.region-menu button:hover { border-color: var(--accent); color: var(--accent); }
+.region-menu button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.region-menu button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .project-rail { display: grid; grid-template-rows: 58px minmax(0, 1fr); }
 .project-scroller { --rail-gap: 45px; height: min(74dvh, 670px); }
 .project-card { width: clamp(126px, 12vw, 166px); height: auto; aspect-ratio: 8 / 11; padding: 6px; }

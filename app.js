@@ -173,7 +173,7 @@ const profileTilt = {
 const playerStatus = document.querySelector('[data-player-status]');
 const previousClip = document.querySelector('[data-previous-clip]');
 const nextClip = document.querySelector('[data-next-clip]');
-const regionMenu = document.querySelector('[data-region-menu]');
+const regionButtons = [...document.querySelectorAll('[data-region]')];
 
 function releaseVideo() {
   const video = elements.track.querySelector('video');
@@ -224,9 +224,11 @@ function sendTopToBack() {
 
 previousClip.addEventListener('click', () => changeClip(state.slideIndex - 1));
 nextClip.addEventListener('click', () => changeClip(state.slideIndex + 1));
-regionMenu.addEventListener('change', () => {
+regionButtons.forEach(button => button.addEventListener('click', () => {
+  if (button.getAttribute('aria-pressed') === 'true') return;
   releaseVideo();
-  projects = allProjects.filter(project => project.region === regionMenu.value);
+  regionButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  projects = allProjects.filter(project => project.region === button.dataset.region);
   state.projectIndex = 0;
   state.slideIndex = 0;
   state.rail.current = 0;
@@ -234,7 +236,7 @@ regionMenu.addEventListener('change', () => {
   state.rail.drag = null;
   renderProjects();
   renderMedia();
-});
+}));
 window.addEventListener('pagehide', releaseVideo);
 
 function createProjectCard(project, index) {

@@ -9,7 +9,7 @@
       content="胡玉龙的视频作品集，按国内与国外作品分类，点击海报播放。"
     />
     <title>胡作品集</title>
-    <link rel="stylesheet" href="./styles.css?v=20261201-carousel-2" />
+    <link rel="stylesheet" href="./styles.css?v=20261201-region-buttons" />
   </head>
   <body>
     <canvas class="particle-field" data-particle-field aria-hidden="true"></canvas>
@@ -65,12 +65,9 @@
         </div>
 
         <section class="project-rail" aria-label="视频作品海报轮滑">
-          <div class="region-menu">
-            <label for="region-select">作品地区</label>
-            <select id="region-select" data-region-menu aria-controls="poster-track">
-              <option value="domestic">国内作品</option>
-              <option value="overseas">国外作品</option>
-            </select>
+          <div class="region-menu" role="group" aria-label="切换作品分类">
+            <button type="button" data-region="domestic" aria-pressed="true" aria-controls="poster-track">国内作品</button>
+            <button type="button" data-region="overseas" aria-pressed="false" aria-controls="poster-track">国外作品</button>
           </div>
           <div
             class="project-scroller"
@@ -134,7 +131,7 @@
       </div>
     </dialog>
 
-    <script src="./app.js?v=20261201-carousel-2"></script>
+    <script src="./app.js?v=20261201-region-buttons"></script>
     <script src="./lanyard.js"></script>
   </body>
 </html>
