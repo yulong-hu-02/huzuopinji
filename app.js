@@ -581,7 +581,7 @@ function updateProjectSelection() {
   });
 }
 
-function selectProject(index, autoplay = true) {
+function selectProject(index, autoplay = false) {
   state.projectIndex = (index + projects.length) % projects.length;
   state.slideIndex = 0;
   renderMedia(autoplay);
