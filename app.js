@@ -172,110 +172,193 @@ const profileTilt = {
 const playerStatus = document.querySelector('[data-player-status]');
 const regionButtons = [...document.querySelectorAll('[data-region]')];
 
+const deck = { items: [], index: 0, expanded: false, drag: null, suppressClickUntil: 0 };
+const deckPlayer = document.querySelector('[data-deck-player]');
+const deckScreen = document.querySelector('[data-deck-screen]');
+const deckBack = document.querySelector('[data-deck-back]');
+const deckPosition = document.querySelector('[data-deck-position]');
+const deckClipLabel = document.querySelector('[data-deck-clip-label]');
+
 function releaseVideo() {
-  elements.track.querySelectorAll('video').forEach(video => {
+  elements.stage.querySelectorAll('video').forEach(video => {
     video.pause();
     video.removeAttribute('src');
     video.load();
   });
 }
 
-function playClip(index, moveFocus = false) {
-  const cards = [...elements.track.querySelectorAll('.clip-card')];
-  const card = cards[index];
-  if (!card) return;
-  const video = card.querySelector('video');
-  const cover = card.querySelector('.clip-cover');
-  const playButton = card.querySelector('.clip-play');
-  cards.forEach(other => {
-    if (other !== card) other.querySelector('video').pause();
+function renderDeck() {
+  const width = elements.stage.clientWidth;
+  const cardWidth = Math.min(270, width * .56);
+  const spacing = Math.min(66, width * .145);
+  elements.track.style.setProperty('--deck-card-width', cardWidth + 'px');
+  [...elements.track.children].forEach((card, index) => {
+    const count = deck.items.length;
+    const offset = ((index - deck.index + count / 2 + count) % count) - count / 2;
+    const distance = Math.abs(offset);
+    const visible = distance <= 2;
+    card.style.setProperty('--deck-x', offset * spacing + 'px');
+    card.style.setProperty('--deck-y', distance * 13 + 'px');
+    card.style.setProperty('--deck-z', distance * -70 + 'px');
+    card.style.setProperty('--deck-scale', 1 - distance * .11);
+    card.style.setProperty('--deck-angle', offset * -9 + 'deg');
+    card.style.zIndex = String(20 - distance * 3);
+    card.style.visibility = visible ? 'visible' : 'hidden';
+    card.style.opacity = visible ? String(1 - distance * .08) : '0';
+    card.tabIndex = visible ? 0 : -1;
+    card.classList.toggle('is-front', offset === 0);
+    card.setAttribute('aria-current', String(offset === 0));
   });
-  state.slideIndex = index;
+}
+
+function updateDeckSelection() {
+  const item = deck.items[deck.index];
+  if (!item) return;
+  state.projectIndex = item.projectIndex;
+  state.slideIndex = item.clipIndex;
+  elements.projectName.textContent = item.project.title;
+  deckPosition.textContent = String(deck.index + 1).padStart(2, '0') + ' / ' + String(deck.items.length).padStart(2, '0');
+  updateProjectSelection();
+  centerRailOnProject(state.projectIndex);
+  renderDeck();
+}
+
+function closeDeckPlayer(restoreFocus = true) {
+  releaseVideo();
+  deckScreen.replaceChildren();
+  deck.expanded = false;
+  deckPlayer.hidden = true;
+  elements.track.hidden = false;
+  elements.stage.classList.remove('is-expanded');
   playerStatus.textContent = '';
-  if (!video.getAttribute('src')) video.src = video.dataset.src;
-  video.hidden = false;
+  renderDeck();
+  if (restoreFocus) elements.track.children[deck.index]?.focus({ preventScroll: true });
+}
+
+function openDeckPlayer(index, moveFocus = false) {
+  if (!deck.items.length) return;
+  releaseVideo();
+  deck.index = (index + deck.items.length) % deck.items.length;
+  updateDeckSelection();
+  const item = deck.items[deck.index];
+  const video = document.createElement('video');
   video.controls = true;
-  cover.hidden = true;
-  playButton.hidden = true;
-  if (moveFocus) video.focus({ preventScroll: true });
-  video.play().catch(() => {
-    if (!video.isConnected) return;
-    cover.hidden = false;
-    playButton.hidden = false;
-    if (moveFocus) playButton.focus({ preventScroll: true });
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.poster = item.project.cover;
+  video.tabIndex = 0;
+  video.setAttribute('aria-label', item.project.title + ' 片段 ' + String(item.clipIndex + 1).padStart(2, '0'));
+  video.addEventListener('error', () => {
+    if (video.isConnected && video.getAttribute('src')) playerStatus.textContent = '视频暂时无法加载，请重新点击播放。';
   });
+  video.src = item.media.src;
+  deckScreen.replaceChildren(video);
+  deckClipLabel.textContent = '片段 ' + String(item.clipIndex + 1).padStart(2, '0');
+  playerStatus.textContent = '';
+  deck.expanded = true;
+  elements.track.hidden = true;
+  deckPlayer.hidden = false;
+  elements.stage.classList.add('is-expanded');
+  if (moveFocus) deckBack.focus({ preventScroll: true });
+  video.play().catch(() => {});
 }
 
 function renderMedia(autoplay = false) {
-  releaseVideo();
-  const project = projects[state.projectIndex];
-  const cards = project.media.map((media, index) => {
-    const number = String(index + 1).padStart(2, '0');
-    const label = project.title + ' 片段 ' + number;
-    const card = document.createElement('article');
-    card.className = 'video-card clip-card';
-    card.setAttribute('role', 'listitem');
-    const screen = document.createElement('div');
-    screen.className = 'clip-screen';
-    const cover = document.createElement('img');
-    cover.className = 'clip-cover';
-    cover.src = project.cover;
-    cover.alt = '';
-    cover.width = 800;
-    cover.height = 1100;
-    const video = document.createElement('video');
-    video.hidden = true;
-    video.playsInline = true;
-    video.preload = 'none';
-    video.poster = project.cover;
-    video.tabIndex = 0;
-    video.dataset.src = media.src;
-    video.setAttribute('aria-label', label);
-    const playButton = document.createElement('button');
-    playButton.type = 'button';
-    playButton.className = 'clip-play';
-    playButton.setAttribute('aria-label', '播放' + label);
-    playButton.innerHTML = '<span class="clip-play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
-    playButton.addEventListener('click', () => playClip(index, true));
-    video.addEventListener('play', () => {
-      state.slideIndex = index;
-      elements.track.querySelectorAll('.clip-card').forEach(other => {
-        const active = other === card;
-        other.classList.toggle('is-playing', active);
-        if (!active) other.querySelector('video').pause();
-      });
+  closeDeckPlayer(false);
+  deck.items = projects.flatMap((project, projectIndex) => project.media.map((media, clipIndex) => ({ project, projectIndex, media, clipIndex })));
+  deck.index = Math.max(0, deck.items.findIndex(item => item.projectIndex === state.projectIndex && item.clipIndex === state.slideIndex));
+  const cards = deck.items.map((item, index) => {
+    const card = document.createElement('button');
+    const number = String(item.clipIndex + 1).padStart(2, '0');
+    card.type = 'button';
+    card.className = 'deck-card';
+    card.setAttribute('aria-label', '播放' + item.project.title + ' 片段 ' + number);
+    const image = document.createElement('img');
+    image.src = item.project.cover;
+    image.alt = '';
+    image.width = 800;
+    image.height = 1100;
+    image.loading = 'lazy';
+    const play = document.createElement('span');
+    play.className = 'deck-play-icon';
+    play.setAttribute('aria-hidden', 'true');
+    play.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    const caption = document.createElement('span');
+    caption.className = 'deck-card-caption';
+    const title = document.createElement('span');
+    title.textContent = item.project.title;
+    const clip = document.createElement('small');
+    clip.textContent = '片段 ' + number;
+    caption.append(title, clip);
+    card.append(image, play, caption);
+    card.addEventListener('click', () => {
+      if (performance.now() < deck.suppressClickUntil) return;
+      openDeckPlayer(index, true);
     });
-    video.addEventListener('pause', () => card.classList.remove('is-playing'));
-    video.addEventListener('error', () => {
-      if (!video.isConnected || !video.getAttribute('src')) return;
-      playerStatus.textContent = '视频暂时无法加载，请重新点击播放。';
-      video.hidden = true;
-      cover.hidden = false;
-      playButton.hidden = false;
+    card.addEventListener('focus', () => {
+      if (!card.matches(':focus-visible') || deck.expanded) return;
+      deck.index = index;
+      updateDeckSelection();
     });
-    const caption = document.createElement('h2');
-    caption.className = 'clip-caption';
-    caption.textContent = '片段 ' + number;
-    screen.append(cover, video, playButton);
-    card.append(screen, caption);
     return card;
   });
   elements.track.replaceChildren(...cards);
-  elements.track.setAttribute('aria-label', project.title + ' 视频片段');
-  elements.projectName.textContent = project.title;
   elements.slideCount.textContent = '';
-  playerStatus.textContent = '';
-  if (autoplay) playClip(state.slideIndex);
+  updateDeckSelection();
+  if (autoplay) openDeckPlayer(deck.index);
 }
 
-function changeClip(index) {
-  if (index < 0 || index >= projects[state.projectIndex].media.length) return;
-  playClip(index);
+function stepDeck(direction) {
+  const index = (deck.index + direction + deck.items.length) % deck.items.length;
+  if (deck.expanded) openDeckPlayer(index);
+  else {
+    deck.index = index;
+    updateDeckSelection();
+  }
 }
 
-function sendTopToBack() {
-  changeClip((state.slideIndex + 1) % projects[state.projectIndex].media.length);
+function sendTopToBack() { stepDeck(1); }
+
+deckBack.addEventListener('click', () => closeDeckPlayer());
+document.querySelector('[data-deck-prev]').addEventListener('click', () => stepDeck(-1));
+document.querySelector('[data-deck-next]').addEventListener('click', () => stepDeck(1));
+elements.stage.addEventListener('keydown', event => {
+  if (event.target.closest('video')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    stepDeck(event.key === 'ArrowLeft' ? -1 : 1);
+    if (!deck.expanded) elements.track.children[deck.index]?.focus({ preventScroll: true });
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && deck.expanded && !elements.profileDialog.open && !document.fullscreenElement) {
+    event.preventDefault();
+    closeDeckPlayer();
+  }
+});
+elements.track.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'mouse' && event.button !== 0) return;
+  deck.drag = { pointerId: event.pointerId, x: event.clientX, moved: false };
+});
+elements.track.addEventListener('pointermove', event => {
+  if (!deck.drag || event.pointerId !== deck.drag.pointerId) return;
+  if (Math.abs(event.clientX - deck.drag.x) > 10 && !deck.drag.moved) {
+    deck.drag.moved = true;
+    elements.track.setPointerCapture(event.pointerId);
+  }
+});
+function finishDeckDrag(event) {
+  if (!deck.drag || event.pointerId !== deck.drag.pointerId) return;
+  const delta = event.clientX - deck.drag.x;
+  if (deck.drag.moved) {
+    deck.suppressClickUntil = performance.now() + 300;
+    if (event.type !== 'pointercancel' && Math.abs(delta) > 35) stepDeck(delta < 0 ? 1 : -1);
+  }
+  deck.drag = null;
 }
+elements.track.addEventListener('pointerup', finishDeckDrag);
+elements.track.addEventListener('pointercancel', finishDeckDrag);
+new ResizeObserver(renderDeck).observe(elements.stage);
 
 
 regionButtons.forEach(button => button.addEventListener('click', () => {
@@ -455,14 +538,6 @@ function selectProject(index, autoplay = true) {
   updateProjectSelection();
   centerRailOnProject(state.projectIndex);
 }
-
-elements.stage.addEventListener("keydown", event => {
-  if (event.target.closest("video,button")) return;
-  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-    event.preventDefault();
-    changeClip(state.slideIndex + (event.key === "ArrowLeft" ? -1 : 1));
-  }
-});
 
 elements.projectScroller.addEventListener("pointerdown", (event) => {
   const vertical = isVerticalRail();
@@ -756,4 +831,5 @@ railResizeObserver.observe(elements.projectScroller);
 
 
 elements.profileOpen.addEventListener('click', openProfile);
+
 
