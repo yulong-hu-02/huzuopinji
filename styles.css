@@ -990,3 +990,31 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:1100px) and (min-width:768px){.media-track.video-grid{gap:16px}.clip-caption{font-size:17px}.watch-caption{display:block}}
 @media(max-width:767px){.media-track.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.watch-footer{padding-top:16px}.watch-caption{display:block}.clip-caption{font-size:18px}}
 @media(max-width:480px){.media-track.video-grid{grid-template-columns:1fr;gap:28px}.clip-card{max-width:300px;justify-self:center}.clip-caption{text-align:center}}
+
+
+/* Only the selected drama's clips form this small, layered deck. */
+.media-stage.current-stack{--player-height:clamp(420px,65svh,570px);--player-width:min(80%,calc(var(--player-height)*9/16),330px);--stack-spread:clamp(38px,7vw,72px);position:relative;width:100%;height:calc(var(--player-height) + 64px);min-width:0;isolation:isolate;overflow:clip}
+.media-track.current-stack-track{position:absolute;inset:0;display:block;width:100%;height:100%;transform-style:flat;touch-action:pan-y;transition:opacity .24s ease,filter .24s ease,transform .24s ease}
+.stack-card{position:absolute;left:50%;top:50%;display:block;width:calc(var(--player-width)*.87);margin:0;padding:8px 8px 0;border:0;border-radius:12px;background:#FBF3E8;color:var(--ink);cursor:pointer;box-shadow:0 16px 35px #49302324,0 2px 6px #49302314;transform:translate(calc(-50% + var(--stack-offset)*var(--stack-spread)),calc(-50% + var(--stack-lift))) rotate(var(--stack-angle)) scale(var(--stack-scale));transition:transform .38s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease;transform-origin:50% 80%;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.stack-card img{display:block;width:100%;height:auto;aspect-ratio:8/11;object-fit:cover;border-radius:7px;pointer-events:none}
+.stack-card-caption{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:18px;line-height:1.4}
+.stack-card:hover{box-shadow:0 20px 40px #49302332,0 2px 6px #49302314}
+.stack-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.current-stack.is-playing .current-stack-track{opacity:.3;filter:blur(1.5px);transform:scale(.97);pointer-events:none}
+.stack-player{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse,#F6ECDD32,transparent 72%)}
+.stack-player[hidden]{display:none}
+.stack-player-card{width:var(--player-width);margin:0;align-self:center;animation:clip-emerge .28s cubic-bezier(.2,.7,.2,1) both}
+.stack-player-toolbar{height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);font-size:18px}
+.stack-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#F8EFE2D9;color:var(--ink);cursor:pointer}
+.stack-close:hover{background:#EACDB0;color:var(--accent)}
+.stack-player-screen{width:100%;aspect-ratio:9/16;border-radius:10px;background:#101114;overflow:hidden;box-shadow:0 22px 56px #49302345}
+.stack-player-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#101114}
+.stack-footer{display:flex;justify-content:center;align-items:center;gap:20px;min-height:50px;margin-top:0}
+.stack-navigation{display:flex;align-items:center;gap:8px}
+.stack-navigation button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;color:var(--ink);background:transparent;cursor:pointer}
+.stack-navigation button:hover{background:#EACDB04D;color:var(--accent)}
+.stack-footer .watch-caption{font-size:16px;margin:0}
+.stage-column:has(.current-stack.is-playing) .stack-footer{visibility:hidden}
+@keyframes clip-emerge{from{opacity:0;transform:translateY(8px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:767px){.media-stage.current-stack{--player-height:clamp(340px,55svh,480px);--stack-spread:38px}.stack-card-caption{font-size:17px;height:44px}.stack-footer{gap:14px}}
+@media(prefers-reduced-motion:reduce){.stack-card,.current-stack-track{transition:none}.stack-player-card{animation:none}}
