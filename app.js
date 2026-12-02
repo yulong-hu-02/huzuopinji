@@ -143,7 +143,6 @@ const state = {
 
 const elements = {
   stage: document.querySelector("[data-media-stage]"),
-  viewport: document.querySelector("[data-media-viewport]"),
   track: document.querySelector("[data-media-track]"),
   projectName: document.querySelector("[data-project-name]"),
   slideCount: document.querySelector("[data-slide-count]"),
@@ -171,59 +170,114 @@ const profileTilt = {
 
 
 const playerStatus = document.querySelector('[data-player-status]');
-const previousClip = document.querySelector('[data-previous-clip]');
-const nextClip = document.querySelector('[data-next-clip]');
 const regionButtons = [...document.querySelectorAll('[data-region]')];
 
 function releaseVideo() {
-  const video = elements.track.querySelector('video');
-  if (!video) return;
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
+  elements.track.querySelectorAll('video').forEach(video => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+}
+
+function playClip(index, moveFocus = false) {
+  const cards = [...elements.track.querySelectorAll('.clip-card')];
+  const card = cards[index];
+  if (!card) return;
+  const video = card.querySelector('video');
+  const cover = card.querySelector('.clip-cover');
+  const playButton = card.querySelector('.clip-play');
+  cards.forEach(other => {
+    if (other !== card) other.querySelector('video').pause();
+  });
+  state.slideIndex = index;
+  playerStatus.textContent = '';
+  if (!video.getAttribute('src')) video.src = video.dataset.src;
+  video.hidden = false;
+  video.controls = true;
+  cover.hidden = true;
+  playButton.hidden = true;
+  if (moveFocus) video.focus({ preventScroll: true });
+  video.play().catch(() => {
+    if (!video.isConnected) return;
+    cover.hidden = false;
+    playButton.hidden = false;
+    if (moveFocus) playButton.focus({ preventScroll: true });
+  });
 }
 
 function renderMedia(autoplay = false) {
   releaseVideo();
   const project = projects[state.projectIndex];
-  const media = project.media[state.slideIndex];
-  const card = document.createElement('article');
-  card.className = 'video-card';
-  const video = document.createElement('video');
-  video.controls = true;
-  video.playsInline = true;
-  video.preload = 'metadata';
-  video.poster = project.cover;
-  video.setAttribute('aria-label', project.title + ' 视频');
-  video.addEventListener('error', () => {
-    if (video.isConnected && video.getAttribute('src')) playerStatus.textContent = '视频暂时无法加载，请重新点击海报。';
+  const cards = project.media.map((media, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    const label = project.title + ' 片段 ' + number;
+    const card = document.createElement('article');
+    card.className = 'video-card clip-card';
+    card.setAttribute('role', 'listitem');
+    const screen = document.createElement('div');
+    screen.className = 'clip-screen';
+    const cover = document.createElement('img');
+    cover.className = 'clip-cover';
+    cover.src = project.cover;
+    cover.alt = '';
+    cover.width = 800;
+    cover.height = 1100;
+    const video = document.createElement('video');
+    video.hidden = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.poster = project.cover;
+    video.tabIndex = 0;
+    video.dataset.src = media.src;
+    video.setAttribute('aria-label', label);
+    const playButton = document.createElement('button');
+    playButton.type = 'button';
+    playButton.className = 'clip-play';
+    playButton.setAttribute('aria-label', '播放' + label);
+    playButton.innerHTML = '<span class="clip-play-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
+    playButton.addEventListener('click', () => playClip(index, true));
+    video.addEventListener('play', () => {
+      state.slideIndex = index;
+      elements.track.querySelectorAll('.clip-card').forEach(other => {
+        const active = other === card;
+        other.classList.toggle('is-playing', active);
+        if (!active) other.querySelector('video').pause();
+      });
+    });
+    video.addEventListener('pause', () => card.classList.remove('is-playing'));
+    video.addEventListener('error', () => {
+      if (!video.isConnected || !video.getAttribute('src')) return;
+      playerStatus.textContent = '视频暂时无法加载，请重新点击播放。';
+      video.hidden = true;
+      cover.hidden = false;
+      playButton.hidden = false;
+    });
+    const caption = document.createElement('h2');
+    caption.className = 'clip-caption';
+    caption.textContent = '片段 ' + number;
+    screen.append(cover, video, playButton);
+    card.append(screen, caption);
+    return card;
   });
-  video.addEventListener('ended', () => {
-    if (state.slideIndex < project.media.length - 1) changeClip(state.slideIndex + 1);
-  });
-  video.src = media.src;
-  card.append(video);
-  elements.track.replaceChildren(card);
+  elements.track.replaceChildren(...cards);
+  elements.track.setAttribute('aria-label', project.title + ' 视频片段');
   elements.projectName.textContent = project.title;
   elements.slideCount.textContent = '';
-  previousClip.disabled = state.slideIndex === 0;
-  nextClip.disabled = state.slideIndex === project.media.length - 1;
   playerStatus.textContent = '';
-  if (autoplay) video.play().catch(() => {});
+  if (autoplay) playClip(state.slideIndex);
 }
 
 function changeClip(index) {
   if (index < 0 || index >= projects[state.projectIndex].media.length) return;
-  state.slideIndex = index;
-  renderMedia(true);
+  playClip(index);
 }
 
 function sendTopToBack() {
   changeClip((state.slideIndex + 1) % projects[state.projectIndex].media.length);
 }
 
-previousClip.addEventListener('click', () => changeClip(state.slideIndex - 1));
-nextClip.addEventListener('click', () => changeClip(state.slideIndex + 1));
+
 regionButtons.forEach(button => button.addEventListener('click', () => {
   if (button.getAttribute('aria-pressed') === 'true') return;
   releaseVideo();
@@ -702,3 +756,4 @@ railResizeObserver.observe(elements.projectScroller);
 
 
 elements.profileOpen.addEventListener('click', openProfile);
+
