@@ -1001,6 +1001,7 @@ button,input,select,textarea{font-family:inherit}
 .stack-card:hover{box-shadow:0 20px 40px #49302332,0 2px 6px #49302314}
 .stack-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .current-stack.is-playing .current-stack-track{opacity:.3;filter:blur(1.5px);transform:scale(.97);pointer-events:none}
+.current-stack.is-closing .current-stack-track{opacity:1;filter:none;transform:none}
 .stack-player{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse,#F6ECDD32,transparent 72%)}
 .stack-player[hidden]{display:none}
 .stack-player-card{width:var(--player-width);margin:0;align-self:center;animation:clip-emerge .28s cubic-bezier(.2,.7,.2,1) both}

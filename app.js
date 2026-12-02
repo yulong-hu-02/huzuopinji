@@ -179,10 +179,15 @@ const stackLabel = document.querySelector('[data-stack-label]');
 const stackNav = document.querySelector('[data-stack-navigation]');
 let stackGesture = null;
 let suppressStackClick = false;
+let closeAnimation = null;
+const clipPositions = new Map();
 
 function releaseVideo() {
   stackScreen.querySelectorAll('video').forEach(video => {
     video.pause();
+    if (video.getAttribute('src') && video.currentTime > 0) {
+      clipPositions.set(video.getAttribute('src'), video.ended ? 0 : video.currentTime);
+    }
     video.removeAttribute('src');
     video.load();
   });
@@ -205,17 +210,46 @@ function focusClip(index, moveFocus = false) {
   if (moveFocus) elements.track.children[state.slideIndex]?.focus({preventScroll:true});
 }
 
-function closeClip(moveFocus = true) {
+function finishCloseClip(moveFocus) {
+  const animation = closeAnimation;
+  closeAnimation = null;
+  animation?.cancel();
   releaseVideo();
   stackPlayer.hidden = true;
-  elements.stage.classList.remove('is-playing');
+  elements.stage.classList.remove('is-playing', 'is-closing');
   elements.track.inert = false;
   stackNav.inert = false;
   playerStatus.textContent = '';
   if (moveFocus) focusClip(state.slideIndex, true);
 }
 
+function closeClip(moveFocus = true, animated = true) {
+  if (stackPlayer.hidden || !animated || reducedMotion.matches) {
+    finishCloseClip(moveFocus);
+    return;
+  }
+  if (closeAnimation) return;
+  stackScreen.querySelectorAll('video').forEach(video => video.pause());
+  const playerCard = stackPlayer.querySelector('.stack-player-card');
+  const frontCard = elements.track.children[state.slideIndex];
+  const playerRect = playerCard.getBoundingClientRect();
+  const stageRect = elements.stage.getBoundingClientRect();
+  const dx = stageRect.x + stageRect.width / 2 - playerRect.x - playerRect.width / 2;
+  const dy = stageRect.y + stageRect.height / 2 - playerRect.y - playerRect.height / 2;
+  const scale = frontCard.offsetWidth / playerRect.width;
+  elements.stage.classList.add('is-closing');
+  const animation = playerCard.animate([
+    {transform:'translate(0,0) scale(1)', opacity:1},
+    {transform:`translate(${dx}px,${dy}px) scale(${scale})`, opacity:0}
+  ], {duration:190, easing:'cubic-bezier(.2,.7,.2,1)', fill:'forwards'});
+  closeAnimation = animation;
+  animation.finished.then(() => {
+    if (closeAnimation === animation) finishCloseClip(moveFocus);
+  }).catch(() => {});
+}
+
 function playClip(index, moveFocus = false) {
+  if (closeAnimation) finishCloseClip(false);
   releaseVideo();
   focusClip(index);
   const project = projects[state.projectIndex];
@@ -229,6 +263,12 @@ function playClip(index, moveFocus = false) {
   video.src = media.src;
   video.tabIndex = 0;
   video.setAttribute('aria-label', project.title + ' ' + label);
+  video.addEventListener('loadedmetadata', () => {
+    const position = clipPositions.get(media.src) || 0;
+    if (position > 0 && Number.isFinite(video.duration)) {
+      video.currentTime = Math.min(position, Math.max(0, video.duration - .1));
+    }
+  }, {once:true});
   video.addEventListener('error', () => {
     if (video.isConnected && video.getAttribute('src')) {
       playerStatus.textContent = '视频暂时无法加载，请重新点击播放。';
@@ -248,7 +288,7 @@ function playClip(index, moveFocus = false) {
 }
 
 function renderMedia(autoplay = false) {
-  closeClip(false);
+  closeClip(false, false);
   const project = projects[state.projectIndex];
   const cards = project.media.map((media, index) => {
     const number = String(index + 1).padStart(2, '0');
@@ -292,6 +332,14 @@ stackClose.addEventListener('click', () => closeClip());
 stackPlayer.addEventListener('click', event => {
   if (event.target === stackPlayer) closeClip();
 });
+// The opening click reaches this capture listener before a player exists.
+// Subsequent clicks dismiss playback without also activating another control.
+document.addEventListener('click', event => {
+  if (stackPlayer.hidden) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  closeClip();
+}, {capture:true});
 document.querySelector('[data-stack-prev]').addEventListener('click', () => changeClip(state.slideIndex - 1));
 document.querySelector('[data-stack-next]').addEventListener('click', () => changeClip(state.slideIndex + 1));
 elements.stage.addEventListener('keydown', event => {
@@ -429,18 +477,18 @@ function renderRail() {
     : elements.projectScroller.clientWidth;
   const halfViewport = Math.max(1, viewportSpan / 2);
   const arcDepth = vertical
-    ? Math.min(92, Math.max(54, elements.projectScroller.clientWidth * 0.24))
+    ? Math.min(132, Math.max(72, elements.projectScroller.clientWidth * 0.28))
     : 0;
 
   cards.forEach((card, index) => {
     const position = wrapRailPosition(index * state.rail.spacing - state.rail.current, totalSpan);
     const curve = Math.min(1, Math.abs(position) / halfViewport);
-    const rotation = -Math.sign(position) * curve * (vertical ? 2 : 5);
+    const rotation = -Math.sign(position) * curve * (vertical ? 6 : 8);
     const scale = 1 - curve * 0.08;
     const cardWidth = card.offsetWidth;
     const cardHeight = card.offsetHeight;
-    const x = vertical ? curve * curve * 36 : position;
-    const y = vertical ? position : curve * curve * 22;
+    const x = vertical ? curve * curve * arcDepth : position;
+    const y = vertical ? position : curve * curve * 48;
     const translateX = x - cardWidth / 2;
     const translateY = vertical ? y - cardHeight / 2 : y;
 
