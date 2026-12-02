@@ -1,87 +1,47 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f1f0ec" />
-    <meta
-      name="description"
-      content="胡玉龙的视频作品集，按国内与国外作品分类，点击海报播放。"
-    />
-    <title>胡作品集</title>
-    <link rel="stylesheet" href="./styles.css?v=20261201-region-buttons" />
-  </head>
-  <body>
-    <canvas class="particle-field" data-particle-field aria-hidden="true"></canvas>
-    <canvas
-      class="lanyard-canvas"
-      data-lanyard-canvas
-      tabindex="0"
-      role="button"
-      aria-label="可拖动的白色挂绳作品卡，点击切换视频片段"
-    ></canvas>
-    <main class="portfolio-shell">
-      <header class="site-header">
-        <button
-          class="identity"
-          type="button"
-          data-profile-open
-          aria-haspopup="dialog"
-          aria-controls="profile-dialog"
-          aria-expanded="false"
-          aria-label="打开个人资料卡"
-        >
-          <span class="avatar-placeholder" aria-hidden="true">HYL</span>
-          <span class="identity-copy">
-            <strong>HU YU LONG</strong>
-            <small>VIDEO / MOTION</small>
-          </span>
-        </button>
-
-        <button class="about-button" type="button" data-about-button>
-          关于我
-        </button>
-      </header>
-
-      <section class="gallery" id="gallery" aria-labelledby="gallery-title">
-        <h1 class="sr-only" id="gallery-title">视频作品海报画廊</h1>
-
-        <div class="stage-column">
-          <div class="media-stage" data-media-stage tabindex="0">
-            <div class="stage-status" aria-live="polite">
-              <span data-project-name>视频作品</span>
-              <span data-slide-count hidden></span>
-            </div>
-
-            <div class="media-viewport" data-media-viewport>
-              <div class="media-track" data-media-track></div>
-            </div>
-            <div class="clip-controls" role="group" aria-label="切换视频片段">
-              <button type="button" data-previous-clip>上一段</button>
-              <button type="button" data-next-clip>下一段</button>
-            </div>
-            <p class="player-status" data-player-status role="status" aria-live="polite"></p>
-          </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="description" content="胡玉龙的AI影像作品集，浏览国内与国外作品海报，点击观看视频。">
+  <title>胡作品集 · 影像创作</title>
+  <link rel="stylesheet" href="./styles.css?v=uiux-20261202">
+</head>
+<body>
+  <a class="skip-link" href="#gallery">跳到作品</a>
+  <canvas class="particle-field" data-particle-field aria-hidden="true"></canvas>
+  <canvas class="lanyard-canvas" data-lanyard-canvas tabindex="0" role="button" aria-label="可拖动的挂绳标识，点击切换视频片段"></canvas>
+  <main class="portfolio-shell">
+    <header class="site-header">
+      <button class="identity" type="button" data-profile-open aria-haspopup="dialog" aria-controls="profile-dialog" aria-expanded="false" aria-label="打开个人资料卡">
+        <span class="avatar-placeholder" aria-hidden="true">HYL</span>
+        <span class="identity-copy"><strong>胡玉龙</strong><small>AI 短剧 · 分镜与影像创作</small></span>
+      </button>
+      <button class="about-button" type="button" data-about-button>关于我 <span aria-hidden="true">↗</span></button>
+    </header>
+    <section class="gallery" id="gallery" aria-label="视频作品画廊">
+      <div class="stage-column">
+        <div class="watch-heading"><p class="section-label">作品预览</p><h1 data-project-name>女配炮灰</h1><span data-slide-count hidden></span></div>
+        <div class="watch-surface"><div class="media-stage" data-media-stage tabindex="0" aria-label="视频播放区">
+          <div class="media-viewport" data-media-viewport><div class="media-track" data-media-track></div></div>
+        </div></div>
+        <div class="watch-footer"><span class="watch-caption">点击右侧海报，开始观看</span><div class="clip-controls" role="group" aria-label="切换视频片段">
+          <button type="button" data-previous-clip><span aria-hidden="true">←</span> 上一段</button><button type="button" data-next-clip>下一段 <span aria-hidden="true">→</span></button>
+        </div></div>
+        <p class="player-status" data-player-status role="status" aria-live="polite"></p>
+      </div>
+      <section class="project-rail" aria-labelledby="works-title">
+        <div class="rail-toolbar"><div><p class="section-label">作品集</p><h2 id="works-title">影像作品</h2></div>
+          <div class="region-menu" role="group" aria-label="切换作品分类"><button type="button" data-region="domestic" aria-pressed="true" aria-controls="poster-track">国内作品</button><button type="button" data-region="overseas" aria-pressed="false" aria-controls="poster-track">国外作品</button></div>
         </div>
-
-        <section class="project-rail" aria-label="视频作品海报轮滑">
-          <div class="region-menu" role="group" aria-label="切换作品分类">
-            <button type="button" data-region="domestic" aria-pressed="true" aria-controls="poster-track">国内作品</button>
-            <button type="button" data-region="overseas" aria-pressed="false" aria-controls="poster-track">国外作品</button>
-          </div>
-          <div
-            class="project-scroller"
-            data-project-scroller
-            tabindex="0"
-            role="region"
-            aria-label="视频海报轮滑，可拖动、滚动或使用方向键浏览"
-          >
-            <div class="project-track" id="poster-track" data-project-track></div>
-          </div>
-        </section>
+        <div class="poster-wheel"><div class="project-scroller" data-project-scroller tabindex="0" role="region" aria-label="海报轮滑，可拖动、滚动或使用方向键浏览"><div class="project-track" id="poster-track" data-project-track></div></div>
+          <div class="rail-navigation" role="group" aria-label="浏览海报"><button type="button" data-rail-prev aria-label="上一张海报"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-rail-next aria-label="下一张海报"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 10 6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+        <p class="rail-caption">滚动浏览海报，点击播放作品</p>
       </section>
-    </main>
-
+    </section>
+  </main>
     <dialog
       class="profile-dialog"
       id="profile-dialog"
@@ -122,17 +82,6 @@
       </section>
     </dialog>
 
-    <dialog class="about-dialog" data-about-dialog>
-      <button class="dialog-close" type="button" data-dialog-close>关闭</button>
-      <div>
-        <p class="dialog-label">个人资料</p>
-        <h2>在这里补充你的介绍</h2>
-        <p>头像、简介与联系方式均已预留，可以在填充正式内容时替换。</p>
-      </div>
-    </dialog>
 
-    <script src="./app.js?v=20261201-region-buttons"></script>
-    <script src="./lanyard.js"></script>
-  </body>
-</html>
-
+  <script src="./app.js?v=uiux-20261202"></script><script src="./lanyard.js?v=uiux-20261202"></script>
+</body></html>

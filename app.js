@@ -265,7 +265,9 @@ function createProjectCard(project, index) {
     } else {
       const img = document.createElement("img");
       img.src = project.cover;
-      img.alt = project.title;
+      img.alt = "";
+      img.width = 800;
+      img.height = 1100;
       img.loading = "lazy";
       img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;";
       preview.textContent = "";
@@ -328,7 +330,7 @@ function renderRail() {
     const scale = 1 - curve * 0.08;
     const cardWidth = card.offsetWidth;
     const cardHeight = card.offsetHeight;
-    const x = vertical ? -(1 - curve * curve) * arcDepth : position;
+    const x = vertical ? curve * curve * 36 : position;
     const y = vertical ? position : curve * curve * 22;
     const translateX = x - cardWidth / 2;
     const translateY = vertical ? y - cardHeight / 2 : y;
@@ -460,6 +462,13 @@ elements.projectScroller.addEventListener("wheel", (event) => {
   window.clearTimeout(state.rail.wheelTimer);
   state.rail.wheelTimer = window.setTimeout(snapRail, 110);
 }, { passive: false });
+
+function stepPoster(direction) {
+  state.rail.target += direction * state.rail.spacing;
+  snapRail();
+}
+document.querySelector('[data-rail-prev]').addEventListener('click', () => stepPoster(-1));
+document.querySelector('[data-rail-next]').addEventListener('click', () => stepPoster(1));
 
 elements.projectScroller.addEventListener("keydown", (event) => {
   const previousKey = isVerticalRail() ? "ArrowUp" : "ArrowLeft";
@@ -690,3 +699,6 @@ const railResizeObserver = new ResizeObserver(() => {
 });
 railResizeObserver.observe(elements.projectScroller);
 
+
+
+elements.profileOpen.addEventListener('click', openProfile);
