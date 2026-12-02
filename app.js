@@ -43,18 +43,18 @@ const allProjects = [
     "id": "o1",
     "title": "女儿灵堂上听见真外孙女心声后",
     "region": "overseas",
-    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
+    "cover": "./assets/posters/o1-cinema-v2.jpg",
     "media": [
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-ep-014.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
+        "poster": "./assets/posters/o1-cinema-v2.jpg",
         "alt": "女儿灵堂上听见真外孙女心声后"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-ep-015.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o1-poster.webp",
+        "poster": "./assets/posters/o1-cinema-v2.jpg",
         "alt": "女儿灵堂上听见真外孙女心声后"
       }
     ]
@@ -63,18 +63,18 @@ const allProjects = [
     "id": "o2",
     "title": "网恋对象竟是我的天敌上司",
     "region": "overseas",
-    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
+    "cover": "./assets/posters/o2-cinema-v2.jpg",
     "media": [
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-ep-006.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
+        "poster": "./assets/posters/o2-cinema-v2.jpg",
         "alt": "网恋对象竟是我的天敌上司"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-ep-007.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o2-poster.webp",
+        "poster": "./assets/posters/o2-cinema-v2.jpg",
         "alt": "网恋对象竟是我的天敌上司"
       }
     ]
@@ -83,18 +83,18 @@ const allProjects = [
     "id": "o3",
     "title": "舞馆真千金",
     "region": "overseas",
-    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
+    "cover": "./assets/posters/o3-cinema-v2.jpg",
     "media": [
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-ep-010.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
+        "poster": "./assets/posters/o3-cinema-v2.jpg",
         "alt": "舞馆真千金"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-ep-011.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o3-poster.webp",
+        "poster": "./assets/posters/o3-cinema-v2.jpg",
         "alt": "舞馆真千金"
       }
     ]
@@ -103,18 +103,18 @@ const allProjects = [
     "id": "o4",
     "title": "被全民审判后，所有人都哭了",
     "region": "overseas",
-    "cover": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
+    "cover": "./assets/posters/o4-cinema-v2.jpg",
     "media": [
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-ep-014.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
+        "poster": "./assets/posters/o4-cinema-v2.jpg",
         "alt": "被全民审判后，所有人都哭了"
       },
       {
         "type": "video",
         "src": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-ep-015.mp4",
-        "poster": "https://huzuopinji.oss-cn-hangzhou.aliyuncs.com/portfolio-gallery-site/short-drama-20261201/o4-poster.webp",
+        "poster": "./assets/posters/o4-cinema-v2.jpg",
         "alt": "被全民审判后，所有人都哭了"
       }
     ]
