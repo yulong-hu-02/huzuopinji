@@ -346,6 +346,8 @@ stackPlayer.addEventListener('click', event => {
 // Native controls and the explicit close button keep their own actions.
 document.addEventListener('click', event => {
   if (stackPlayer.hidden) return;
+  // Right-side browsing controls switch projects directly during playback.
+  if (event.target.closest('.project-card, [data-region], [data-rail-prev], [data-rail-next]')) return;
   if (event.target.closest('video')) {
     outsidePauseArmed = false;
     return;
