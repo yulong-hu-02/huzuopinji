@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#F6ECDD">
   <meta name="description" content="胡玉龙的AI影像作品集，浏览国内与国外作品海报，点击观看视频。">
   <title>胡作品集 · 影像创作</title>
-  <link rel="preload" href="./assets/fonts/hyl-art-deck.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=deck-20261202">
+  <link rel="preload" href="./assets/fonts/hyl-art.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=cards-20261202">
 </head>
 <body>
   <a class="skip-link" href="#gallery">跳到作品</a>
@@ -24,14 +24,10 @@
     <section class="gallery" id="gallery" aria-label="视频作品画廊">
       <div class="stage-column">
         <div class="watch-heading"><p class="section-label">作品预览</p><h1 data-project-name>女配炮灰</h1><span data-slide-count hidden></span></div>
-        <div class="media-stage deck-stage" data-media-stage tabindex="0" aria-label="视频作品卡片">
-          <div class="media-track deck-track" data-media-track role="group" aria-label="视频片段"></div>
-          <section class="deck-player" data-deck-player hidden aria-label="视频播放区">
-            <div class="deck-player-toolbar"><button type="button" class="deck-back" data-deck-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>返回卡片</button><span data-deck-clip-label></span></div>
-            <div class="deck-player-screen" data-deck-screen></div>
-          </section>
+        <div class="media-stage clip-stage" data-media-stage tabindex="0" aria-label="视频播放区">
+          <div class="media-track video-grid" data-media-track role="list" aria-label="视频片段"></div>
         </div>
-        <div class="deck-footer"><div class="deck-navigation" role="group" aria-label="浏览视频卡片"><button type="button" data-deck-prev aria-label="上一张视频卡片"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="deck-position" data-deck-position aria-live="polite"></span><button type="button" data-deck-next aria-label="下一张视频卡片"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><p class="deck-hint">点击卡片播放</p></div>
+        <div class="watch-footer"><p class="watch-caption">点击播放</p></div>
         <p class="player-status" data-player-status role="status" aria-live="polite"></p>
       </div>
       <section class="project-rail" aria-labelledby="works-title">
@@ -86,7 +82,6 @@
     </dialog>
 
 
-  <script src="./app.js?v=deck-20261202"></script><script src="./lanyard.js?v=deck-20261202"></script>
+  <script src="./app.js?v=posters-20261202"></script><script src="./lanyard.js?v=cards-20261202"></script>
 </body></html>
-
 
