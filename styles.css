@@ -1008,7 +1008,8 @@ button,input,select,textarea{font-family:inherit}
 .stack-player-toolbar{height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);font-size:18px}
 .stack-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#F8EFE2D9;color:var(--ink);cursor:pointer}
 .stack-close:hover{background:#EACDB0;color:var(--accent)}
-.stack-player-screen{width:100%;aspect-ratio:9/16;border-radius:10px;background:#101114;overflow:hidden;box-shadow:0 22px 56px #49302345}
+.stack-player-screen{position:relative;width:100%;aspect-ratio:9/16;border-radius:10px;background:#101114;overflow:hidden;box-shadow:0 22px 56px #49302345}
+.stack-video-surface{position:absolute;inset:0 0 64px;cursor:pointer;background:transparent}
 .stack-player-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#101114}
 .stack-footer{display:flex;justify-content:center;align-items:center;gap:20px;min-height:50px;margin-top:0}
 .stack-navigation{display:flex;align-items:center;gap:8px}

@@ -275,7 +275,11 @@ function playClip(index, moveFocus = false) {
     }
   });
   stackLabel.textContent = label;
-  stackScreen.append(video);
+  // Keep the video surface separate from the browser's native control strip.
+  const surface = document.createElement('div');
+  surface.className = 'stack-video-surface';
+  surface.setAttribute('aria-hidden', 'true');
+  stackScreen.append(video, surface);
   playerStatus.textContent = '';
   stackPlayer.hidden = false;
   elements.stage.classList.add('is-playing');
@@ -333,11 +337,18 @@ stackPlayer.addEventListener('click', event => {
   if (event.target === stackPlayer) closeClip();
 });
 // The opening click reaches this capture listener before a player exists.
-// Subsequent clicks dismiss playback without also activating another control.
+// A surface/page click pauses first, then returns a paused clip to its card.
+// Native controls and the explicit close button keep their own actions.
 document.addEventListener('click', event => {
   if (stackPlayer.hidden) return;
+  if (event.target.closest('video, [data-stack-close]')) return;
   event.preventDefault();
   event.stopImmediatePropagation();
+  const video = stackScreen.querySelector('video');
+  if (video && !video.paused && !video.ended) {
+    video.pause();
+    return;
+  }
   closeClip();
 }, {capture:true});
 document.querySelector('[data-stack-prev]').addEventListener('click', () => changeClip(state.slideIndex - 1));
