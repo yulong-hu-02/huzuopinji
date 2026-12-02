@@ -180,6 +180,7 @@ const stackNav = document.querySelector('[data-stack-navigation]');
 let stackGesture = null;
 let suppressStackClick = false;
 let closeAnimation = null;
+let outsidePauseArmed = false;
 const clipPositions = new Map();
 
 function releaseVideo() {
@@ -250,6 +251,7 @@ function closeClip(moveFocus = true, animated = true) {
 
 function playClip(index, moveFocus = false) {
   if (closeAnimation) finishCloseClip(false);
+  outsidePauseArmed = false;
   releaseVideo();
   focusClip(index);
   const project = projects[state.projectIndex];
@@ -262,6 +264,7 @@ function playClip(index, moveFocus = false) {
   video.poster = project.cover;
   video.src = media.src;
   video.tabIndex = 0;
+  video.addEventListener('play', () => { outsidePauseArmed = false; });
   video.setAttribute('aria-label', project.title + ' ' + label);
   video.addEventListener('loadedmetadata', () => {
     const position = clipPositions.get(media.src) || 0;
@@ -337,16 +340,29 @@ stackPlayer.addEventListener('click', event => {
   if (event.target === stackPlayer) closeClip();
 });
 // The opening click reaches this capture listener before a player exists.
-// A surface/page click pauses first, then returns a paused clip to its card.
+// Inside the video frame, clicks only toggle playback. Outside it, the first
+// click pauses in place and the second returns the clip to its card.
 // Native controls and the explicit close button keep their own actions.
 document.addEventListener('click', event => {
   if (stackPlayer.hidden) return;
-  if (event.target.closest('video, [data-stack-close]')) return;
+  if (event.target.closest('video')) {
+    outsidePauseArmed = false;
+    return;
+  }
+  if (event.target.closest('[data-stack-close]')) return;
   event.preventDefault();
   event.stopImmediatePropagation();
+  if (closeAnimation) return;
   const video = stackScreen.querySelector('video');
-  if (video && !video.paused && !video.ended) {
-    video.pause();
+  if (stackScreen.contains(event.target)) {
+    outsidePauseArmed = false;
+    if (video?.paused) video.play().catch(() => {});
+    else video?.pause();
+    return;
+  }
+  if (!outsidePauseArmed) {
+    video?.pause();
+    outsidePauseArmed = true;
     return;
   }
   closeClip();
