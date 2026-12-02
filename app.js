@@ -260,6 +260,7 @@ function playClip(index, moveFocus = false) {
   const video = document.createElement('video');
   video.playsInline = true;
   video.controls = true;
+  video.volume = 0.5;
   video.preload = 'metadata';
   video.poster = project.cover;
   video.src = media.src;
